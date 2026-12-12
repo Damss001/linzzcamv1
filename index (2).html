@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08080b">
+  <meta name="description" content="LinzzCam - kamera web dengan filter langsung">
+  <title>LinzzCam</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main class="camera-app">
+  <header class="topbar">
+    <div class="brand">LINZZ<span>CAM</span><small>CAMERA STUDIO</small></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="flashBtn" type="button" aria-label="Flash" disabled>⚡</button>
+      <button class="pill" id="gridBtn" type="button">GRID OFF</button>
+    </div>
+  </header>
+
+  <section class="viewfinder" id="viewfinder">
+    <video id="cameraVideo" autoplay muted playsinline></video>
+    <canvas id="liveCanvas"></canvas>
+    <div class="camera-placeholder" id="cameraPlaceholder">
+      <div class="lens-mark">◎</div>
+      <h1>LinzzCam</h1>
+      <p id="cameraMessage">Tekan tombol untuk mengaktifkan kamera.</p>
+      <button class="gold-btn" id="startCameraBtn" type="button">BUKA KAMERA</button>
+      <small>Izinkan akses kamera saat browser memintanya.</small>
+    </div>
+    <div class="grid-overlay" id="gridOverlay"></div>
+    <div class="focus-box" id="focusBox"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="zoom-control" id="zoomControl">
+      <button type="button" data-zoom="1" class="active">1×</button>
+      <button type="button" data-zoom="1.5">1.5×</button>
+      <button type="button" data-zoom="2">2×</button>
+      <button type="button" data-zoom="3">3×</button>
+    </div>
+    <div class="ev-control">
+      <span>EV</span><input id="exposureRange" type="range" min="-50" max="50" value="0">
+      <output id="exposureValue">0.0</output>
+    </div>
+  </section>
+
+  <section class="control-deck">
+    <div class="section-heading"><span>FILTER REAL-TIME</span><button id="resetFilterBtn" type="button">RESET</button></div>
+    <div class="filter-strip" id="filterStrip"></div>
+    <nav class="mode-strip" id="modeStrip">
+      <button class="selected" type="button" data-mode="PHOTO">PHOTO</button>
+      <button type="button" data-mode="PORTRAIT">PORTRAIT</button>
+      <button type="button" data-mode="VIDEO">VIDEO</button>
+      <button type="button" data-mode="CINEMATIC">CINEMATIC</button>
+    </nav>
+    <div class="capture-row">
+      <button class="gallery-thumb" id="openGalleryBtn" type="button" aria-label="Buka galeri"><span id="lastThumb">▧</span><img id="lastImage" alt="Foto terakhir" hidden></button>
+      <button class="shutter" id="shutterBtn" type="button" aria-label="Ambil foto"><span></span></button>
+      <button class="switch-camera" id="switchCameraBtn" type="button" aria-label="Ganti kamera">↻</button>
+    </div>
+    <div class="secondary-controls">
+      <button class="pill" id="timerBtn" type="button">TIMER OFF</button>
+      <button class="pill" id="saveModeBtn" type="button">AUTO DOWNLOAD ON</button>
+      <button class="pill" id="galleryCountBtn" type="button">GALERI <b id="galleryCount">0</b></button>
+    </div>
+    <p class="footnote">Kamera memerlukan HTTPS dan izin kamera dari browser.</p>
+  </section>
+
+  <section class="gallery-panel" id="galleryPanel" aria-hidden="true">
+    <header><div><h2>Galeri LinzzCam</h2><p id="gallerySubtitle">Media dari sesi ini</p></div><button class="pill" id="closeGalleryBtn" type="button">TUTUP ✕</button></header>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+</main>
+</body>
+</html>
