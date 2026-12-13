@@ -11,15 +11,15 @@
     // Muat kode dari file .txt agar tetap bisa diedit dengan mudah di HP.
     document.addEventListener("DOMContentLoaded", async () => {
       try {
-        const response = await fetch("script_kode.txt");
-        if (!response.ok) throw new Error("File script_kode.txt tidak ditemukan");
+        const response = await fetch("script.js");
+        if (!response.ok) throw new Error("File sript.js tidak ditemukan");
         const code = await response.text();
         const runner = document.createElement("script");
         runner.textContent = code;
         document.body.appendChild(runner);
       } catch (error) {
         console.error(error);
-        alert("Gagal memuat script_kode.txt. Pastikan semua file berada dalam satu folder dan dibuka melalui server HTTPS.");
+        alert("Gagal memuat script.js. Pastikan semua file berada dalam satu folder dan dibuka melalui server Linzz.");
       }
     });
     </script>
