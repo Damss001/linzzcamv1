@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08080b">
+  <meta name="description" content="LinzzCam — kamera mobile dengan kontrol manual, filter, dan Live Photo.">
+  <title>LinzzCam Pro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Muat kode dari file .txt agar tetap bisa diedit dengan mudah di HP.
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const response = await fetch("script_kode.txt");
+        if (!response.ok) throw new Error("File script_kode.txt tidak ditemukan");
+        const code = await response.text();
+        const runner = document.createElement("script");
+        runner.textContent = code;
+        document.body.appendChild(runner);
+      } catch (error) {
+        console.error(error);
+        alert("Gagal memuat script_kode.txt. Pastikan semua file berada dalam satu folder dan dibuka melalui server HTTPS.");
+      }
+    });
+    </script>
+</head>
+<body>
+<main class="camera-app">
+  <header class="topbar">
+    <div class="brand">LINZZ<span>CAM</span><small>PRO CAMERA STUDIO</small></div>
+    <div class="top-actions">
+      <span class="ev-readout" id="evReadout">EV 0.0</span>
+      <button class="icon-btn" id="flashBtn" type="button" aria-label="Flash" title="Flash">⚡</button>
+      <button class="icon-btn" id="openToolsBtn" type="button" aria-label="Pengaturan kamera">•••</button>
+    </div>
+  </header>
+
+  <section class="viewfinder" id="viewfinder">
+    <video id="cameraVideo" autoplay muted playsinline></video>
+    <canvas id="liveCanvas"></canvas>
+    <div class="camera-placeholder" id="cameraPlaceholder">
+      <div class="lens-mark">◎</div>
+      <h1>LinzzCam Pro</h1>
+      <p id="cameraMessage">Aktifkan kamera untuk mulai memotret.</p>
+      <button class="gold-btn" id="startCameraBtn" type="button">BUKA KAMERA</button>
+      <small>Gunakan HTTPS dan izinkan akses kamera.</small>
+    </div>
+    <div class="grid-overlay" id="gridOverlay"></div>
+    <div class="focus-box" id="focusBox"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="live-indicator" id="liveIndicator">● LIVE PHOTO</div>
+    <div class="zoom-control" id="zoomControl" aria-label="Pilihan zoom">
+      <button type="button" data-zoom="0.5">0.5×</button>
+      <button type="button" data-zoom="1" class="active">1×</button>
+      <button type="button" data-zoom="2">2</button>
+      <button type="button" data-zoom="3">3</button>
+      <button type="button" data-zoom="5">5</button>
+    </div>
+  </section>
+
+  <section class="control-deck">
+    <div class="quick-controls">
+      <button class="quick-btn" id="nightBtn" type="button" aria-label="Mode malam">☾</button>
+      <button class="quick-btn" id="flashQuickBtn" type="button" aria-label="Flash">⚡</button>
+      <button class="quick-btn active" id="liveBtn" type="button" aria-label="Live Photo">◎</button>
+      <button class="quick-btn" id="hdrBtn" type="button" aria-label="HDR">HDR</button>
+      <button class="quick-btn" id="ratioBtn" type="button" aria-label="Rasio">4:3</button>
+      <button class="quick-btn" id="openToolsBtn2" type="button" aria-label="Semua alat">⠿</button>
+    </div>
+
+    <div class="mode-strip" id="modeStrip">
+      <button class="selected" type="button" data-mode="PHOTO">FOTO</button>
+      <button type="button" data-mode="VIDEO">VIDEO</button>
+      <button type="button" data-mode="PORTRAIT">POTRET</button>
+    </div>
+
+    <div class="capture-row">
+      <button class="gallery-thumb" id="openGalleryBtn" type="button" aria-label="Buka galeri">
+        <span id="lastThumb">▧</span><img id="lastImage" alt="Foto terakhir" hidden>
+      </button>
+      <button class="shutter" id="shutterBtn" type="button" aria-label="Ambil foto"><span></span></button>
+      <button class="switch-camera" id="switchCameraBtn" type="button" aria-label="Ganti kamera">↻</button>
+    </div>
+
+    <div class="secondary-controls">
+      <button class="pill" id="timerBtn" type="button">TIMER OFF</button>
+      <button class="pill" id="gridBtn" type="button">GRID OFF</button>
+      <button class="pill" id="exposureBtn" type="button">EV 0.0</button>
+      <button class="pill" id="galleryCountBtn" type="button">GALERI <b id="galleryCount">0</b></button>
+    </div>
+    <div class="filter-area">
+      <div class="section-heading"><span>FILTER REAL-TIME</span><button id="resetFilterBtn" type="button">RESET</button></div>
+      <div class="filter-strip" id="filterStrip"></div>
+    </div>
+    <p class="footnote">Hasil foto/video disimpan di galeri sesi ini. Fitur bergantung pada dukungan perangkat.</p>
+  </section>
+
+  <section class="tools-panel" id="toolsPanel" aria-hidden="true">
+    <header><div><h2>Kontrol Kamera</h2><p>Atur pengalaman memotret</p></div><button class="pill" id="closeToolsBtn" type="button">TUTUP ✕</button></header>
+    <div class="tools-grid">
+      <button class="tool-tile" id="toolFlash"><span>⚡</span>FLASH <small id="flashStatus">OFF</small></button>
+      <button class="tool-tile active" id="toolLive"><span>◎</span>LIVE PHOTO <small id="liveStatus">ON</small></button>
+      <button class="tool-tile" id="toolRatio"><span>▣</span>RASIO <small id="ratioStatus">4:3</small></button>
+      <button class="tool-tile" id="toolHdr"><span>HDR</span>HDR <small id="hdrStatus">OFF</small></button>
+      <button class="tool-tile" id="toolExposure"><span>±</span>EKSPOSUR <small id="exposureStatus">0.0</small></button>
+      <button class="tool-tile" id="toolGrid"><span>▦</span>PANDUAN <small id="gridStatus">OFF</small></button>
+      <button class="tool-tile" id="toolStyle"><span>▤</span>GAYA <small>STANDARD</small></button>
+      <button class="tool-tile" id="toolFilter"><span>◉</span>FILTER <small>COLOR</small></button>
+      <button class="tool-tile" id="toolGlass"><span>◌</span>GLASS <small>DEFAULT</small></button>
+      <button class="tool-tile" id="toolTimer"><span>◷</span>ALAT <small>TIMER</small></button>
+      <button class="tool-tile" id="toolWatermark"><span>▱</span>WATERMARK <small id="watermarkStatus">OFF</small></button>
+      <button class="tool-tile" id="toolAbout"><span>ⓘ</span>TENTANG <small>LINZZCAM PRO</small></button>
+    </div>
+    <div class="exposure-setting" id="exposureSetting">
+      <label for="exposureRange">Eksposur <output id="exposureValue">0.0</output></label>
+      <input id="exposureRange" type="range" min="-50" max="50" value="0">
+    </div>
+  </section>
+
+  <section class="gallery-panel" id="galleryPanel" aria-hidden="true">
+    <header><div><h2>Galeri LinzzCam</h2><p id="gallerySubtitle">Media dari sesi ini</p></div><button class="pill" id="closeGalleryBtn" type="button">TUTUP ✕</button></header>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+</main>
+</body>
+</html>
